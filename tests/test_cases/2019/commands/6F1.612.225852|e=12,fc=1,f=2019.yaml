@@ -1,0 +1,6 @@
+command_id: 6F1.612.225852|e=12,fc=1,f=2019
+test_cases:
+- response: |-
+    612F10562585226A5
+  expected_values:
+    4SERIES_5852_BATTERY_CURRENT: -2.14

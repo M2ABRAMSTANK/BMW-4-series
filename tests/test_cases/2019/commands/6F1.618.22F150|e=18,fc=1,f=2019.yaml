@@ -1,0 +1,9 @@
+command_id: 6F1.618.22F150|e=18,fc=1,f=2019
+test_cases:
+- response: 618F10662F1500F14B8
+  expected_values:
+    4SERIES_EGS_DIAGNOSTIC_DESCRIPTION_INDEX: 988344
+# Synthetic unsigned 24-bit boundary, with no assigned ECU family.
+- response: 618F10662F150800001
+  expected_values:
+    4SERIES_EGS_DIAGNOSTIC_DESCRIPTION_INDEX: 8388609

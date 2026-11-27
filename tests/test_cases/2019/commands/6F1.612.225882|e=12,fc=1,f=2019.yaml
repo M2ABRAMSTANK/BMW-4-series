@@ -1,0 +1,6 @@
+command_id: 6F1.612.225882|e=12,fc=1,f=2019
+test_cases:
+- response: |-
+    612F1056258820EBF
+  expected_values:
+    4SERIES_5882_START_THERMAL_REFERENCE: 104.35

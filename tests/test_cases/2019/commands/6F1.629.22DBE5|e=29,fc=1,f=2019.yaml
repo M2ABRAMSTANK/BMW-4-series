@@ -1,0 +1,15 @@
+command_id: 6F1.629.22DBE5|e=29,fc=1,f=2019
+test_cases:
+- response: |-
+    629F1100F62DBE50004
+    629F121000000000000
+    629F12200000000FFFF
+  expected_values:
+    4SERIES_DSC_BRAKE_PRESSURE: 0.4
+# Synthetic target signed boundary from a same-route donor word.
+- response: |-
+    629F1100F62DBE5FFFD
+    629F121000000000000
+    629F12200000000FFFF
+  expected_values:
+    4SERIES_DSC_BRAKE_PRESSURE: -0.3

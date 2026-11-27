@@ -1,0 +1,10 @@
+command_id: 6F1.612.22594A|e=12,fc=1,f=2019
+test_cases:
+- response: |-
+    612F10462594A1E
+  expected_values:
+    4SERIES_594A_FUEL_TANK_RIGHT: 15.0
+- response: |-
+    612F10462594AFF
+  expected_values:
+    4SERIES_594A_FUEL_TANK_RIGHT: null

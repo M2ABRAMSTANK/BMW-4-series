@@ -1,0 +1,6 @@
+command_id: 6F1.612.22460E|e=12,fc=1,f=2019
+test_cases:
+- response: |-
+    612F10562460E9FC8
+  expected_values:
+    4SERIES_460E_STARTING_MARGIN: 63.616

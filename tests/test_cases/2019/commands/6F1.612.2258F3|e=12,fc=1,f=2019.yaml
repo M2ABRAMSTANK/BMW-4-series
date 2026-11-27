@@ -1,0 +1,12 @@
+# Final case(s): synthetic field/sign boundaries, not physical calibration.
+command_id: 6F1.612.2258F3|e=12,fc=1,f=2019
+test_cases:
+- response: "612F1056258F31770\r"
+  expected_values:
+    4SERIES_58F3_ACCEPTED: 600
+- response: 612F1056258F31770
+  expected_values:
+    4SERIES_58F3_ACCEPTED: 600
+- response: 612F1056258F3FFFF
+  expected_values:
+    4SERIES_58F3_ACCEPTED: 6553.5

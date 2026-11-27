@@ -1,0 +1,27 @@
+command_id: 6F1.618.22DA25|e=18,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_EOT: 0
+  response: 618F10562DA250030
+- expected_values:
+    4SERIES_EOT: 111
+  response: 618F10562DA25009F
+- expected_values:
+    4SERIES_EOT: 94
+  response: 618F10562DA25008E
+- expected_values:
+    4SERIES_EOT: 96
+  response: 618F10562DA250090
+- response: 618F10562DA250096
+  expected_values:
+    4SERIES_EOT: 102
+# Synthetic high-byte boundaries, including the same-route sibling unavailable value.
+- response: 618F10562DA2500FF
+  expected_values:
+    4SERIES_EOT: 207
+- response: 618F10562DA250100
+  expected_values:
+    4SERIES_EOT: null
+- response: 618F10562DA25FFFF
+  expected_values:
+    4SERIES_EOT: null

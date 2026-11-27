@@ -1,0 +1,5 @@
+command_id: 6F1.65E.22F150|e=5E,fc=1,f=2019
+test_cases:
+- response: 65EF10662F1500F1900
+  expected_values:
+    4SERIES_GWS_DIAGNOSTIC_DESCRIPTION_INDEX: 989440

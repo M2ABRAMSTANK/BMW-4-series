@@ -1,0 +1,6 @@
+command_id: 6F1.612.224AEC|e=12,fc=1,f=2019
+test_cases:
+- response: |-
+    612F105624AECE021
+  expected_values:
+    4SERIES_4AEC_THERMAL_BAND_SHARE: 87.5503540039
