@@ -671,6 +671,78 @@
     "path": "Battery.TG51",
     "source": "VSS"
   },
+  "BMW_TEST_REF_TG52_4SERIES_402B_IBS_CURRENT": {
+    "path": "Battery.TG52",
+    "source": "4SERIES_402B_IBS_CURRENT"
+  },
+  "BMW_TEST_REF_TG52_4SERIES_402B_IBS_TEMPERATURE": {
+    "path": "Battery.TG52",
+    "source": "4SERIES_402B_IBS_TEMPERATURE"
+  },
+  "BMW_TEST_REF_TG52_4SERIES_402B_IBS_VOLTAGE": {
+    "path": "Battery.TG52",
+    "source": "4SERIES_402B_IBS_VOLTAGE"
+  },
+  "BMW_TEST_REF_TG52_4SERIES_AUX_BATTERY_CAPACITY_ESTIMATE": {
+    "path": "Battery.TG52",
+    "source": "4SERIES_AUX_BATTERY_CAPACITY_ESTIMATE"
+  },
+  "BMW_TEST_REF_TG52_4SERIES_AUX_BATTERY_ESTIMATED_CHARGE": {
+    "path": "Battery.TG52",
+    "source": "4SERIES_AUX_BATTERY_ESTIMATED_CHARGE"
+  },
+  "BMW_TEST_REF_TG52_4SERIES_AUX_BATTERY_HEALTH_COMPONENT_RAW": {
+    "path": "Battery.TG52",
+    "source": "4SERIES_AUX_BATTERY_HEALTH_COMPONENT_RAW"
+  },
+  "BMW_TEST_REF_TG52_4SERIES_AUX_BATTERY_START_STOP_DISCHARGE_BIN_1": {
+    "path": "Battery.TG52",
+    "source": "4SERIES_AUX_BATTERY_START_STOP_DISCHARGE_BIN_1"
+  },
+  "BMW_TEST_REF_TG52_RPM": {
+    "path": "Battery.TG52",
+    "source": "RPM"
+  },
+  "BMW_TEST_REF_TG52_VPWR": {
+    "path": "Battery.TG52",
+    "source": "VPWR"
+  },
+  "BMW_TEST_REF_TG53_4SERIES_4811_LONGITUDINAL_ACCELERATION": {
+    "path": "Battery.TG53",
+    "source": "4SERIES_4811_LONGITUDINAL_ACCELERATION"
+  },
+  "BMW_TEST_REF_TG53_4SERIES_DSC_BRAKE_PRESSURE": {
+    "path": "Battery.TG53",
+    "source": "4SERIES_DSC_BRAKE_PRESSURE"
+  },
+  "BMW_TEST_REF_TG53_VSS": {
+    "path": "Battery.TG53",
+    "source": "VSS"
+  },
+  "BMW_TEST_REF_TG54_4SERIES_EGS_DIAGNOSTIC_DESCRIPTION_INDEX": {
+    "path": "Battery.TG54",
+    "source": "4SERIES_EGS_DIAGNOSTIC_DESCRIPTION_INDEX"
+  },
+  "BMW_TEST_REF_TG54_4SERIES_F150_DIAGNOSTIC_DESCRIPTION_INDEX": {
+    "path": "Battery.TG54",
+    "source": "4SERIES_F150_DIAGNOSTIC_DESCRIPTION_INDEX"
+  },
+  "BMW_TEST_REF_TG54_4SERIES_GWS_COMPONENT_SUPPLIER_CODE": {
+    "path": "Battery.TG54",
+    "source": "4SERIES_GWS_COMPONENT_SUPPLIER_CODE"
+  },
+  "BMW_TEST_REF_TG54_4SERIES_GWS_DIAGNOSTIC_DESCRIPTION_INDEX": {
+    "path": "Battery.TG54",
+    "source": "4SERIES_GWS_DIAGNOSTIC_DESCRIPTION_INDEX"
+  },
+  "BMW_TEST_REF_TG54_RPM": {
+    "path": "Battery.TG54",
+    "source": "RPM"
+  },
+  "BMW_TEST_REF_TG54_VPWR": {
+    "path": "Battery.TG54",
+    "source": "VPWR"
+  },
   "BMW_TEST_REF_TG5_LOAD_PCT": {
     "path": "Battery.TG5",
     "source": "LOAD_PCT"
