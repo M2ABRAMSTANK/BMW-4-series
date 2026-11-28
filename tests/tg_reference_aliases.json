@@ -671,6 +671,18 @@
     "path": "Battery.TG51",
     "source": "VSS"
   },
+  "BMW_TEST_REF_TG55_RPM": {
+    "path": "Battery.TG55",
+    "source": "RPM"
+  },
+  "BMW_TEST_REF_TG55_VPWR": {
+    "path": "Battery.TG55",
+    "source": "VPWR"
+  },
+  "BMW_TEST_REF_TG55_VSS": {
+    "path": "Battery.TG55",
+    "source": "VSS"
+  },
   "BMW_TEST_REF_TG5_LOAD_PCT": {
     "path": "Battery.TG5",
     "source": "LOAD_PCT"

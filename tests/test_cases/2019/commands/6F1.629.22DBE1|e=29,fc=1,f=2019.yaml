@@ -1,0 +1,5 @@
+command_id: 6F1.629.22DBE1|e=29,fc=1,f=2019
+test_cases:
+- response: 629F10462DBE101
+  expected_values:
+    4SERIES_RESEARCH_29_DBE1_BYTE1: 1
