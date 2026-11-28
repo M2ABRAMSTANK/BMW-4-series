@@ -29,6 +29,8 @@ jobs:
             GITHUB_SHA=${{ github.sha }}
             GITHUB_RUN_ID=${{ github.run_id }}
           runCmd: |
+            # The devcontainer setup copies a generic runner over this file.
+            git restore --source=HEAD -- tests/test_responses.py || exit $?
             pytest tests/ --ignore=tests/schemas -xvs -n auto > ./test-output.txt 2>&1
             TEST_EXIT=$?
             cat ./test-output.txt
