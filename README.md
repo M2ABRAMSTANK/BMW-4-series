@@ -2,69 +2,24 @@
 
 This repository contains signal set configurations for the BMW 4 Series, organized by model year and version. The files are structured to allow for easy differentiation between model generations and other vehicle parameters, ensuring accurate signal mapping for each version of the BMW 4 Series.
 
-The [BMW PID research handoff](handoffs/bmw-pid-research/HANDOFF.md) records the
-current evidence and local worktree. The shared scanning budget is approximately
-**700 requests/minute**, including candidate, reference, and other app reads.
+## Pelican scan groups
 
-## Manual testing groups
+The 2019 BMW 430i testing groups are configured in Pelican. Select a group in
+Pelican's scan-group controls to poll its candidates and context together.
+The fork defines each routed request and its canonical signals once. Groups
+can reuse RPM, vehicle speed, control-module voltage and other context by
+selecting the same parameter IDs.
 
-All **67 testing groups / 417 candidate requests** are available together for
-manual selection on the 2019 car. In the signal picker, look under
-**Battery → TG0_1**, TG0_2, etc. Signal names retain the
-original `[TG0.1]` notation on individual research signals. Each TG entry is one
-complete native group directly under Battery, containing its research
-signals and relevant reference readings together. Each research signal and group-specific reference entry has
-an explicit `Battery.TG…` path so both appear inside the TG folder on the
-parameters page. Reference entries reuse the existing command and decoder,
-while their unique signal IDs allow the same reading in multiple TG folders. The Testing level is omitted to work around the app bug.
-Select the TG entry once to include RPM, speed, engine load, fuel rate, fuel
-level, coolant/oil temperature, control-module voltage, and any group-specific
-references alongside the candidates. Reference entries in multiple groups share one polling command.
+The live plan has 53 groups: TG0–TG51 for discovery and TG55 for DSC `DBE1`
+and logical address `56` DID `6000`. Each group has 4–12 unique requests
+including context. Raw candidates select byte 1 to poll the full reply. All
+decoded byte views are available under Battery → Research.
 
-The 64 existing TG0–TG16 groups retain their candidate membership. TG17.1/17.2
-add the nine existing experimental readings; TG18.1 adds the two bitmap-advertised
-but uncaptured service 01 reads, 0141 and 0183. All `dbg` and `dbgfilter` fields
-are removed. Existing raw-byte views stay raw: availability does not certify a
-proposed interpretation. The 583 commands previously rejected by the car remain
-excluded for 2019 and are filed under Battery → Testing → Unavailable on 2019
-for research on other years. Known ordinary signals retain their normal paths;
-copies of reference readings also appear inside each testing folder.
+The research plan uses approximately 700 total requests per minute for
+estimates. Extra dashboard and background requests also consume capacity.
+Long replies, retries and adapter setup can affect actual polling cadence.
 
-Count **unique requests**, not signals or raw bytes. One request returning 210
-byte views still consumes one request in this model. At the assumed shared
-throughput, each selected request receives `700 / N / 60` updates/second, where
-`N` includes all selected groups, reference reads, and any additional app reads.
-An overlapping request counts once. Individual groups including references
-contain 9–19 requests (approximately 1.30–0.61 Hz each). TG0.1 contains 18 requests:
-8 candidates and 10 references, approximately **0.648 Hz / 1.543 seconds each**.
-Extra dashboard or background reads increase N and lower every request's share.
-Long replies, route changes, setup, retries, and diagnostic-session keepalives
-can reduce actual throughput; these figures are estimates, not measured cadence.
-
-There is no planned tier schedule. The schema requires a positive `freq`, so
-all definitions use `0.01` seconds as a ready-to-poll minimum. It is not a
-100-Hz target and does not enforce the 700/minute budget. The app must poll only
-the manually selected reads and share its available throughput. Making a group
-visible does not itself select it. App picker behavior and actual throughput
-still need an on-car check.
-
-Use the read-only helper from the workspace root:
-
-```sh
-python3 repos/BMW-4-series--research-integration/scripts/staging.py
-python3 repos/BMW-4-series--research-integration/scripts/staging.py TG0.1 TG16.1
-python3 repos/BMW-4-series--research-integration/scripts/staging.py TG0.1 --extra '7DF||010B' --background-count 3
-bash scripts/test-repo.sh BMW-4-series--research-integration
-```
-
-`--extra` names additional requests and deduplicates them against the selected
-groups. `--background-count` accounts for further distinct reads not already
-named. The helper cannot inspect the app's selection. It no longer rewrites year
-filters or rotates one active group. The [manifest](tests/research/staging-groups.json)
-records full group membership, references, and estimates. Historical candidate
-intervals and source tier labels remain there as provenance only.
-
-### New scanlog results: sessions 5421–5444
+### Historical scanlog results: sessions 5421–5444
 
 The [bounded review](tests/research/sessions-5421-5444-review.json) covers all
 18 sessions in that range with the established car's VIN, containing 59,264
@@ -92,7 +47,7 @@ No decoder promotion is made, including 4402.
 **None of the 26 newest external discovery requests was sent on its configured
 route in these sessions.** Their model support remains untested, not rejected.
 Likewise, there are no newly captured 7DF/7E8 0141 or 0183 reads in this range.
-TG10–TG16 and TG18.1 are now visible for collecting that missing evidence.
+The earlier TG10–TG16 and TG18.1 picker groups were created to collect that missing evidence.
 
 Session-wide service 01/22 throughput varies substantially: approximately
 812/minute in 5441, 303/minute in 5442, and 477/minute in 5444, including startup.
@@ -106,8 +61,8 @@ positive replies. The 7E9 bitmaps advertise nine data PIDs, all with positive
 replies. The signal set defines these through observed functional 7DF/7E8 and
 physical 7E1/7E9 routes, plus nine support-page reads. The 63 earlier fixtures and
 [source provenance](tests/research/service01-2019-provenance.json) retain the
-support distinction. TG18.1 exposes bitmap-advertised 7E8 0141 and 0183 for
-manual discovery; no positive payload has been claimed.
+support distinction. The historical TG18.1 picker exposed bitmap-advertised 7E8 0141 and 0183 for
+manual discovery. The active plan retains both requests for that purpose.
 
 ## Scanlog validation
 
@@ -136,7 +91,7 @@ Thirty-four commands are now regular for **2019**: 18 reviewed DME commands,
 ten corroborated engine/temperature/voltage candidates, four TPMS commands,
 transmission temperature DA12, and the DA37 Drive counter. This includes the
 five previously disabled duplicate measurements. Availability filters are
-preserved. Debug gating has since been removed by the manual testing policy above. Unknown TPMS raw fields
+preserved. Debug gating was removed during the move to on-demand polling. Unknown TPMS raw fields
 and the unconfirmed DA37 Sport/Manual fields remain hidden research signals.
 
 The earlier graduation review was a project judgment, not independent

@@ -1,5 +1,3 @@
-import copy
-import json
 import glob
 import os
 import pytest
@@ -7,7 +5,6 @@ from pathlib import Path
 
 # These will be imported from the schemas repository
 from schemas.python.json_formatter import format_file
-from schemas.python.overlapping_signals import check_overlapping_signals
 from schemas.python.signals_testing import find_test_yaml_files, register_test_classes
 
 REPO_ROOT = Path(__file__).parent.parent.absolute()
@@ -34,34 +31,7 @@ def test_formatting(test_file):
     """Test signal set formatting for all vehicle models in signalsets/v3/."""
     signalset_path = os.path.join(REPO_ROOT, 'signalsets', 'v3', test_file)
 
-    # TG references intentionally decode the same bytes in multiple folders.
-    # Permit only the exact same-command aliases in the public test mapping;
-    # continue checking all original signals for unintended overlaps.
-    formatted, _ = format_file(signalset_path, return_overlaps=True)
-    data = json.loads(formatted)
-    mapping = json.loads((REPO_ROOT / 'tests/tg_reference_aliases.json').read_text())
-    expected = {alias: (entry['source'], entry['path']) for alias, entry in mapping.items()}
-    seen = set()
-    original = copy.deepcopy(data)
-    for command in original['commands']:
-        sources = {s['id']: s for s in command['signals'] if s['id'] not in expected}
-        retained = []
-        for signal in command['signals']:
-            if signal['id'] in expected:
-                source_id, path = expected[signal['id']]
-                source = sources[source_id]  # Must share the same request.
-                assert signal['fmt'] == source['fmt']
-                assert signal['path'] == path
-                assert not signal.get('hidden', False)
-                assert signal['id'] not in seen
-                seen.add(signal['id'])
-            else:
-                assert not signal['id'].startswith('BMW_TEST_REF_')
-                retained.append(signal)
-        command['signals'] = retained
-    if test_file == 'default.json':
-        assert seen == set(expected)
-    check_overlapping_signals(json.dumps(original))
+    formatted = format_file(signalset_path)
 
     with open(signalset_path) as f:
         assert f.read() == formatted
