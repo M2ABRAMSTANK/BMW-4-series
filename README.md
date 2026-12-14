@@ -10,10 +10,16 @@ The fork defines each routed request and its canonical signals once. Groups
 can reuse RPM, vehicle speed, control-module voltage and other context by
 selecting the same parameter IDs.
 
-The live plan has 53 groups: TG0–TG51 for discovery and TG55 for DSC `DBE1`
-and logical address `56` DID `6000`. Each group has 4–12 unique requests
-including context. Raw candidates select byte 1 to poll the full reply. All
-decoded byte views are available under Battery → Research.
+The remaining 2019 test plan covers 156 requests in 21 groups. Start with
+TG19 and select one group at a time. TG19–TG38 each combine seven or eight
+candidates with three or four context requests. TG39 isolates a long cluster
+history reply. Select it briefly to check for a complete response.
+
+TG0–TG18 are retired. The two former TG55 requests now belong to TG33
+(body) and TG36 (braking). Raw candidates select byte 1 to poll the full
+reply. All raw byte views remain available under Battery → Research.
+The new 2019 interpretations include status codes and estimates. Five
+defined fields have supplied only unavailable values on the test vehicle.
 
 The research plan uses approximately 700 total requests per minute for
 estimates. Extra dashboard and background requests also consume capacity.

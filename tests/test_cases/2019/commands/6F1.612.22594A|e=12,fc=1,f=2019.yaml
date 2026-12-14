@@ -1,0 +1,26 @@
+command_id: 6F1.612.22594A|e=12,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_594A_FUEL_TANK_RIGHT: 10.5
+  response: 612F10462594A15
+- expected_values:
+    4SERIES_594A_FUEL_TANK_RIGHT: 15.5
+  response: 612F10462594A1F
+- expected_values:
+    4SERIES_594A_FUEL_TANK_RIGHT: 0.0
+  response: 612F10462594A00
+- expected_values:
+    4SERIES_594A_FUEL_TANK_RIGHT: 0.5
+  response: 612F10462594A01
+- expected_values:
+    4SERIES_594A_FUEL_TANK_RIGHT: 63.5
+  response: 612F10462594A7F
+- expected_values:
+    4SERIES_594A_FUEL_TANK_RIGHT: 64.0
+  response: 612F10462594A80
+- expected_values:
+    4SERIES_594A_FUEL_TANK_RIGHT: null
+  response: 612F10462594AFF
+- expected_values:
+    4SERIES_594A_FUEL_TANK_RIGHT: 127.0
+  response: 612F10462594AFE

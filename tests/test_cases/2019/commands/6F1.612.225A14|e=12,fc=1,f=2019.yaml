@@ -1,0 +1,17 @@
+command_id: 6F1.612.225A14|e=12,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_5A14_ACCEPTED: 0.0
+  response: 612F104625A1400
+- expected_values:
+    4SERIES_5A14_ACCEPTED: 1.0
+  response: 612F104625A1401
+- expected_values:
+    4SERIES_5A14_ACCEPTED: 127.0
+  response: 612F104625A147F
+- expected_values:
+    4SERIES_5A14_ACCEPTED: 128.0
+  response: 612F104625A1480
+- expected_values:
+    4SERIES_5A14_ACCEPTED: 255.0
+  response: 612F104625A14FF
