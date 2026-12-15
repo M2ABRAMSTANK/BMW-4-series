@@ -1,0 +1,42 @@
+command_id: 6F1.612.22480A|e=12,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_480A_ACCEPTED: 129908.0
+  response: '612F1100762480A0001
+
+    612F121FB74'
+- expected_values:
+    4SERIES_480A_ACCEPTED: 129931.0
+  response: '612F1100762480A0001
+
+    612F121FB8B'
+- expected_values:
+    4SERIES_480A_ACCEPTED: 0.0
+  response: '612F1100762480A0000
+
+    612F1210000'
+- expected_values:
+    4SERIES_480A_ACCEPTED: 1.0
+  response: '612F1100762480A0000
+
+    612F1210001'
+- expected_values:
+    4SERIES_480A_ACCEPTED: 2147483647.0
+  response: '612F1100762480A7FFF
+
+    612F121FFFF'
+- expected_values:
+    4SERIES_480A_ACCEPTED: 2147483648.0
+  response: '612F1100762480A8000
+
+    612F1210000'
+- expected_values:
+    4SERIES_480A_ACCEPTED: 4294967294.0
+  response: '612F1100762480AFFFF
+
+    612F121FFFE'
+- expected_values:
+    4SERIES_480A_ACCEPTED: 4294967295.0
+  response: '612F1100762480AFFFF
+
+    612F121FFFF'

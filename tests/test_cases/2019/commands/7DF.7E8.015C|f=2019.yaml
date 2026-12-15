@@ -3,3 +3,7 @@ test_cases:
 - response: 7E803415C77
   expected_values:
     EOT: 79.0
+# Synthetic upper boundary
+- response: 7E803415CFF
+  expected_values:
+    EOT: 215

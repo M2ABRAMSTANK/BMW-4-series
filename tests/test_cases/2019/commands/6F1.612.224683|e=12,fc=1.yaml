@@ -1,0 +1,20 @@
+command_id: 6F1.612.224683|e=12,fc=1
+test_cases:
+- expected_values:
+    4SERIES_4683: 0.0
+  response: 612F1056246830000
+- expected_values:
+    4SERIES_4683: 0.1453421
+  response: 612F1056246830001
+- expected_values:
+    4SERIES_4683: 4762.4245907
+  response: 612F1056246837FFF
+- expected_values:
+    4SERIES_4683: 4762.5699328
+  response: 612F1056246838000
+- expected_values:
+    4SERIES_4683: 9524.8491814
+  response: 612F105624683FFFE
+- expected_values:
+    4SERIES_4683: 9524.9945235
+  response: 612F105624683FFFF

@@ -1,0 +1,26 @@
+command_id: 6F1.640.22DAD6|e=40,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_DAD6_ACCEPTED: 13.0
+  response: 640F10562DAD60082
+- expected_values:
+    4SERIES_DAD6_ACCEPTED: 14.6
+  response: 640F10562DAD60092
+- expected_values:
+    4SERIES_DAD6_ACCEPTED: 0.0
+  response: 640F10562DAD60000
+- expected_values:
+    4SERIES_DAD6_ACCEPTED: 0.1
+  response: 640F10562DAD60001
+- expected_values:
+    4SERIES_DAD6_ACCEPTED: 3276.7
+  response: 640F10562DAD67FFF
+- expected_values:
+    4SERIES_DAD6_ACCEPTED: -3276.8
+  response: 640F10562DAD68000
+- expected_values:
+    4SERIES_DAD6_ACCEPTED: -0.2
+  response: 640F10562DAD6FFFE
+- expected_values:
+    4SERIES_DAD6_ACCEPTED: -0.1
+  response: 640F10562DAD6FFFF

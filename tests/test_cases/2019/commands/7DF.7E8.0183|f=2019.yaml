@@ -1,0 +1,37 @@
+command_id: 7DF.7E8.0183|f=2019
+test_cases:
+- expected_values:
+    4SERIES_S01_7E8_83_BYTE1: 0.0
+  response: '7E8100B418300000000
+
+    7E8210000000000'
+- expected_values:
+    4SERIES_S01_7E8_83_BYTE1: 0.0
+  response: '7E8100B418300000000
+
+    7E8210000000001'
+- expected_values:
+    4SERIES_S01_7E8_83_BYTE1: 1.0
+  response: '7E8100B418301000000
+
+    7E8210000000000'
+- expected_values:
+    4SERIES_S01_7E8_83_BYTE1: 127.0
+  response: '7E8100B41837FFFFFFF
+
+    7E821FFFFFFFFFF'
+- expected_values:
+    4SERIES_S01_7E8_83_BYTE1: 128.0
+  response: '7E8100B418380000000
+
+    7E8210000000000'
+- expected_values:
+    4SERIES_S01_7E8_83_BYTE1: 255.0
+  response: '7E8100B4183FFFFFFFF
+
+    7E821FFFFFFFFFE'
+- expected_values:
+    4SERIES_S01_7E8_83_BYTE1: 255.0
+  response: '7E8100B4183FFFFFFFF
+
+    7E821FFFFFFFFFF'

@@ -6,3 +6,24 @@ test_cases:
 - expected_values:
     4SERIES_OIL_LEVEL: 122
   response: 612F10462442C7A
+- expected_values:
+    4SERIES_OIL_LEVEL: 88.0
+  response: 612F10462442C58
+- expected_values:
+    4SERIES_OIL_LEVEL: 87.0
+  response: 612F10462442C57
+- expected_values:
+    4SERIES_OIL_LEVEL: 1.0
+  response: 612F10462442C01
+- expected_values:
+    4SERIES_OIL_LEVEL: 127.0
+  response: 612F10462442C7F
+- expected_values:
+    4SERIES_OIL_LEVEL: 128.0
+  response: 612F10462442C80
+- expected_values:
+    4SERIES_OIL_LEVEL: 254.0
+  response: 612F10462442CFE
+- expected_values:
+    4SERIES_OIL_LEVEL: 255.0
+  response: 612F10462442CFF

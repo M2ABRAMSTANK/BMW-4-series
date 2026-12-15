@@ -44,11 +44,24 @@ def test_formatting(test_file):
         if key not in views:
             continue
         view = views.pop(key)
-        assert c['filter'] == {'years': [2019]} and c['rax'] == '612'
-        c['signals'].remove(view)
-        assert all(s['id'].startswith('4SERIES_RESEARCH_12_' + key[-4:] + '_BYTE') for s in c['signals'])
-        assert sum(s['fmt']['len'] for s in c['signals']) == view['fmt']['len']
-        decoded.append(dict(c, signals=[view]))
+        layer = view if isinstance(view, list) else [view]
+        assert c['filter'] == {'years': [2019]} and c['hdr'] == '6F1'
+        assert c['eax'] in ('12', '40', '56') and c['rax'] == '6' + c['eax']
+        assert c['fcm1'] is True
+        for signal in layer:
+            c['signals'].remove(signal)
+        width = len(c['signals'])
+        for i, signal in enumerate(c['signals']):
+            assert signal['id'] == f"4SERIES_RESEARCH_{c['eax']}_{key[-4:]}_BYTE{i+1}"
+            assert signal['fmt']['len'] == 8 and signal['fmt'].get('bix', 0) == i*8
+        layout = [(s['fmt'].get('bix', 0), s['fmt']['len']) for s in layer]
+        if key == '6F1|12|224002':
+            assert width == 1 and layout == [(i, 1) for i in (0, 3, 4, 5, 6, 7)]
+        elif key == '6F1|56|22DCDD':
+            assert width == 12 and layout == [(i*8, 8) for i in range(8)]
+        else:
+            assert layout == [(0, 8*width)]
+        decoded.append(dict(c, signals=layer))
     assert not views
     check_overlapping_signals(json.dumps(raw))
     check_overlapping_signals(json.dumps({'commands': decoded}))

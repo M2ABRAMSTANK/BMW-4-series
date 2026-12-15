@@ -10,16 +10,27 @@ The fork defines each routed request and its canonical signals once. Groups
 can reuse RPM, vehicle speed, control-module voltage and other context by
 selecting the same parameter IDs.
 
-The remaining 2019 test plan covers 156 requests in 21 groups. Start with
-TG19 and select one group at a time. TG19–TG38 each combine seven or eight
-candidates with three or four context requests. TG39 isolates a long cluster
-history reply. Select it briefly to check for a complete response.
+The 2019 plan covers 28 remaining requests. Start with TG36 and select
+one group at a time. Each includes RPM, speed and module voltage.
 
-TG0–TG18 are retired. The two former TG55 requests now belong to TG33
-(body) and TG36 (braking). Raw candidates select byte 1 to poll the full
-reply. All raw byte views remain available under Battery → Research.
-The new 2019 interpretations include status codes and estimates. Five
-defined fields have supplied only unavailable values on the test vehicle.
+| Group | Candidates | Purpose |
+| --- | ---: | --- |
+| TG36 | 8 | Motion and braking |
+| TG37 | 8 | Trip computer and navigation |
+| TG38 | 8 | Climate control with coolant temperature |
+| TG39 | 1 | Cluster history. Stop after one complete 210-byte reply. |
+| TG40 | 2 | Compare 4607 and 5884 with generator identification, excitation and utilization during startup. |
+| TG41 | 1 | Compare 6000 with individual roof controls while parked. |
+
+TG0–TG35 are retired. Three unresolved requests from those groups now
+have focused tests in TG40 and TG41. Raw candidates select byte 1 to poll
+the full reply. Raw views remain under Battery → Research.
+
+Of the 131 requests examined in TG19–TG35, 123 support a qualified
+interpretation, including codes, counters and estimates. Five more have
+returned only unavailable values on this vehicle. The NOx mask reports
+channel availability. The oil-level code and gear code should be read
+as reported codes. A fixed reading may be a substitute value.
 
 The research plan uses approximately 700 total requests per minute for
 estimates. Extra dashboard and background requests also consume capacity.
@@ -68,7 +79,7 @@ replies. The signal set defines these through observed functional 7DF/7E8 and
 physical 7E1/7E9 routes, plus nine support-page reads. The 63 earlier fixtures and
 [source provenance](tests/research/service01-2019-provenance.json) retain the
 support distinction. The historical TG18.1 picker exposed bitmap-advertised 7E8 0141 and 0183 for
-manual discovery. The active plan retains both requests for that purpose.
+manual discovery. Both have since responded and left the active testing plan.
 
 ## Scanlog validation
 

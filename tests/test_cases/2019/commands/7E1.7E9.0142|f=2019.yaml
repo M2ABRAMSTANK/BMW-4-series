@@ -3,3 +3,7 @@ test_cases:
 - response: 7E90441423802
   expected_values:
     VPWR_7E9: 14.338
+# Synthetic upper boundary
+- response: 7E9044142FFFF
+  expected_values:
+    VPWR_7E9: 65.535

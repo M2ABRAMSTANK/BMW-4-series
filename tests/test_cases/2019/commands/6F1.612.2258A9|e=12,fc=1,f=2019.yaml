@@ -1,0 +1,23 @@
+command_id: 6F1.612.2258A9|e=12,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_58A9_ACCEPTED: 254.6
+  response: 612F1056258A909F2
+- expected_values:
+    4SERIES_58A9_ACCEPTED: 0.0
+  response: 612F1056258A90000
+- expected_values:
+    4SERIES_58A9_ACCEPTED: 0.1
+  response: 612F1056258A90001
+- expected_values:
+    4SERIES_58A9_ACCEPTED: 3276.7
+  response: 612F1056258A97FFF
+- expected_values:
+    4SERIES_58A9_ACCEPTED: 3276.8
+  response: 612F1056258A98000
+- expected_values:
+    4SERIES_58A9_ACCEPTED: 6553.4
+  response: 612F1056258A9FFFE
+- expected_values:
+    4SERIES_58A9_ACCEPTED: 6553.5
+  response: 612F1056258A9FFFF
