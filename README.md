@@ -2,6 +2,19 @@
 
 This repository contains signal set configurations for the BMW 4 Series, organized by model year and version. The files are structured to allow for easy differentiation between model generations and other vehicle parameters, ensuring accurate signal mapping for each version of the BMW 4 Series.
 
+## 2019 PID Detector debug requests
+
+The 2019 configuration includes 2,050 additional service 22 debug requests.
+Search for `Debug ECU/22DID` under Battery → Research, for example
+`Debug 12/225640`. Each request has one raw hexadecimal field for the first
+data byte. Use the scanlog to inspect the full payload. An empty positive
+reply has no value. A first byte of `00` is a real raw value.
+
+These requests have a one-hour default interval to limit background demand
+if the client polls debug commands. Actual timing depends on the client.
+They are separate from the testing groups below. The OBDb schema excludes
+the VIN request on every ECU.
+
 ## Pelican scan groups
 
 The 2019 BMW 430i testing groups are configured in Pelican. Select a group in
