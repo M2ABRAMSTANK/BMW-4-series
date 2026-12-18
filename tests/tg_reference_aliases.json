@@ -72,6 +72,141 @@
       "path": "Battery.Research"
     }
   ],
+  "6F1|12|22402B": [
+    {
+      "description": "[Polling: On demand] IBS-reported battery temperature in \u00b0C.",
+      "fmt": {
+        "div": 10,
+        "len": 16,
+        "max": 3276.7,
+        "min": -3276.8,
+        "sign": true,
+        "unit": "celsius"
+      },
+      "id": "4SERIES_402B_IBS_TEMPERATURE",
+      "name": "12 V battery terminal temperature",
+      "path": "Battery.Research"
+    },
+    {
+      "description": "[Polling: On demand] IBS-reported voltage. Source scaling includes a 6 V offset.",
+      "fmt": {
+        "add": 6,
+        "bix": 16,
+        "div": 4000,
+        "len": 16,
+        "max": 22.38375,
+        "min": 6,
+        "unit": "volts"
+      },
+      "id": "4SERIES_402B_IBS_VOLTAGE",
+      "name": "12 V battery terminal voltage",
+      "path": "Battery.Research"
+    },
+    {
+      "description": "[Polling: On demand] IBS-reported current in A. Positive/negative direction follows source convention.",
+      "fmt": {
+        "add": -200,
+        "bix": 32,
+        "len": 16,
+        "max": 5042.8,
+        "min": -200,
+        "mul": 0.08,
+        "unit": "amps"
+      },
+      "id": "4SERIES_402B_IBS_CURRENT",
+      "name": "12 V battery terminal current",
+      "path": "Battery.Research"
+    }
+  ],
+  "6F1|12|22403B": [
+    {
+      "description": "DME-reported estimate in Ah.",
+      "fmt": {
+        "len": 8,
+        "max": 255,
+        "unit": "ampereHours"
+      },
+      "id": "4SERIES_AUX_BATTERY_CAPACITY_ESTIMATE",
+      "name": "12 V battery estimated capacity",
+      "path": "Battery.Research"
+    },
+    {
+      "description": "DME-reported estimate in Ah.",
+      "fmt": {
+        "bix": 56,
+        "len": 8,
+        "max": 255,
+        "unit": "ampereHours"
+      },
+      "id": "4SERIES_AUX_BATTERY_ESTIMATED_CHARGE",
+      "name": "12 V battery estimated charge",
+      "path": "Battery.Research"
+    }
+  ],
+  "6F1|12|22404E": [
+    {
+      "description": "Reported bin value. Interval and meaning are unverified.",
+      "fmt": {
+        "len": 16,
+        "max": 65535,
+        "unit": "scalar"
+      },
+      "id": "4SERIES_AUX_BATTERY_START_STOP_DISCHARGE_BIN_1",
+      "name": "Start-stop battery discharge bin 1",
+      "path": "Battery.Research"
+    },
+    {
+      "description": "Raw component value. Interpretation is unverified.",
+      "fmt": {
+        "bix": 280,
+        "len": 16,
+        "max": 65535,
+        "unit": "scalar"
+      },
+      "id": "4SERIES_AUX_BATTERY_HEALTH_COMPONENT_RAW",
+      "name": "Battery health component value",
+      "path": "Battery.Research"
+    }
+  ],
+  "6F1|12|224202": {
+    "description": "[Polling: On demand] Absolute pressure. This channel can retain a reading after the engine stops.",
+    "fmt": {
+      "div": 256,
+      "len": 16,
+      "max": 255.99609375,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_4202_ACCEPTED",
+    "name": "Manifold pressure (4202)",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224203": {
+    "description": "[Polling: On demand] HFM-reported air mass flow in kg/h.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 6553.5,
+      "unit": "kilogramsPerHour"
+    },
+    "id": "4SERIES_4203_ACCEPTED",
+    "name": "Air mass flow (hot film)",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224204": {
+    "description": "[Polling: On demand] Tracks coolant temperature. The sensor location is unknown.",
+    "fmt": {
+      "add": -273.15,
+      "div": 10,
+      "len": 16,
+      "max": 6280.35,
+      "min": -273.15,
+      "nullmin": -273.15,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_4204_ACCEPTED",
+    "name": "Engine temperature (4204)",
+    "path": "Battery.Research"
+  },
   "6F1|12|224206": {
     "description": "[Polling: On demand] Likely throttle-related flow on this DME. Exact location and filtering remain open.",
     "fmt": {
@@ -82,6 +217,46 @@
     },
     "id": "4SERIES_4206_ACCEPTED",
     "name": "Throttle air mass flow",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224310": {
+    "description": "[Polling: On demand] DME-reported target in \u00b0C. Source scale is 0.01 \u00b0C per count.",
+    "fmt": {
+      "div": 100,
+      "len": 16,
+      "max": 327.67,
+      "min": -327.68,
+      "sign": true,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_4310_ACCEPTED",
+    "name": "Target coolant temperature",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224402": {
+    "description": "[Polling: On demand] DME-reported temperature. Channel may differ from the standard oil-temperature reading.",
+    "fmt": {
+      "add": -48,
+      "len": 16,
+      "max": 49103.25,
+      "min": -48,
+      "mul": 0.75,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_4402_ACCEPTED",
+    "name": "Engine oil temperature",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224403": {
+    "description": "[Polling: On demand] Cumulative ECU quantity. Its scale and unit are unknown.",
+    "fmt": {
+      "div": 8192,
+      "len": 32,
+      "max": 524287.9998779297,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4403_ACCEPTED",
+    "name": "Fuel-use accumulator",
     "path": "Battery.Research"
   },
   "6F1|12|224409": {
@@ -135,6 +310,85 @@
     "name": "Oil country factor 2",
     "path": "Battery.Research"
   },
+  "6F1|12|224421": {
+    "description": "[Polling: On demand] Signed controller term. Unitless.",
+    "fmt": {
+      "div": 32768,
+      "len": 16,
+      "max": 0.9999694824,
+      "min": -1,
+      "sign": true,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4421_ACCEPTED",
+    "name": "Oil-pressure control P term",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224422": {
+    "description": "[Polling: On demand] Signed controller term. Unitless.",
+    "fmt": {
+      "div": 32768,
+      "len": 16,
+      "max": 0.9999694824,
+      "min": -1,
+      "sign": true,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4422_ACCEPTED",
+    "name": "Oil-pressure control I term",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224423": {
+    "description": "[Polling: On demand] Signed controller term. Unitless.",
+    "fmt": {
+      "div": 32768,
+      "len": 16,
+      "max": 0.9999694824,
+      "min": -1,
+      "sign": true,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4423_ACCEPTED",
+    "name": "Oil-pressure control D term",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224425": {
+    "description": "[Polling: On demand] Temperature channel. Sump sensor identity is unconfirmed.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 3276.7,
+      "min": -3276.8,
+      "sign": true,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_4425_ACCEPTED",
+    "name": "Oil-system temperature",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224426": {
+    "description": "[Polling: On demand] Controller mode code. Code meanings are unverified.",
+    "fmt": {
+      "len": 8,
+      "max": 255,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4426_ACCEPTED",
+    "name": "Oil-pressure control mode",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224436": {
+    "description": "[Polling: On demand] DME-reported absolute pressure in kPa.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 6553.5,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_4436_ACCEPTED",
+    "name": "Absolute oil pressure",
+    "path": "Battery.Research"
+  },
   "6F1|12|224500": {
     "description": "[Polling: On demand] DME rotation status. The source associates 1 with a nonzero speed state. Sampling may straddle transitions.",
     "fmt": {
@@ -180,6 +434,20 @@
     },
     "id": "4SERIES_4503_ACCEPTED",
     "name": "CVO injector adaptation enable mask",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224505": {
+    "description": "[Polling: On demand] Signed target angle in degrees. Reference is source-defined.",
+    "fmt": {
+      "div": 128,
+      "len": 16,
+      "max": 255.9921875,
+      "min": -256,
+      "sign": true,
+      "unit": "degrees"
+    },
+    "id": "4SERIES_4505_ACCEPTED",
+    "name": "Intake VANOS target angle",
     "path": "Battery.Research"
   },
   "6F1|12|224506": {
@@ -429,6 +697,74 @@
     "name": "Effective power index",
     "path": "Battery.Research"
   },
+  "6F1|12|224521": {
+    "description": "[Polling: On demand] DME estimate in kg/h.",
+    "fmt": {
+      "len": 16,
+      "max": 6553.5,
+      "mul": 0.1,
+      "unit": "kilogramsPerHour"
+    },
+    "id": "4SERIES_4521_ACCEPTED",
+    "name": "Estimated fuel mass flow",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224522": {
+    "description": "[Polling: On demand] DME target in mg/stroke. Unavailable code is excluded.",
+    "fmt": {
+      "div": 65535,
+      "len": 16,
+      "max": 1389,
+      "mul": 1389,
+      "nullmax": 1389,
+      "unit": "milligramsPerStroke"
+    },
+    "id": "4SERIES_4522_ACCEPTED",
+    "name": "Fuel target, cylinder 1",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224523": {
+    "description": "[Polling: On demand] DME target in mg/stroke. Unavailable code is excluded.",
+    "fmt": {
+      "div": 65535,
+      "len": 16,
+      "max": 1389,
+      "mul": 1389,
+      "nullmax": 1389,
+      "unit": "milligramsPerStroke"
+    },
+    "id": "4SERIES_4523_ACCEPTED",
+    "name": "Fuel target, cylinder 2",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224524": {
+    "description": "[Polling: On demand] DME target in mg/stroke. Unavailable code is excluded.",
+    "fmt": {
+      "div": 65535,
+      "len": 16,
+      "max": 1389,
+      "mul": 1389,
+      "nullmax": 1389,
+      "unit": "milligramsPerStroke"
+    },
+    "id": "4SERIES_4524_ACCEPTED",
+    "name": "Fuel target, cylinder 3",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224525": {
+    "description": "[Polling: On demand] DME target in mg/stroke. Unavailable code is excluded.",
+    "fmt": {
+      "div": 65535,
+      "len": 16,
+      "max": 1389,
+      "mul": 1389,
+      "nullmax": 1389,
+      "unit": "milligramsPerStroke"
+    },
+    "id": "4SERIES_4525_ACCEPTED",
+    "name": "Fuel target, cylinder 4",
+    "path": "Battery.Research"
+  },
   "6F1|12|224526": {
     "description": "[Polling: On demand] Unused cylinder slot on this four-cylinder engine. All captured values are unavailable (FFFF).",
     "fmt": {
@@ -455,6 +791,124 @@
     },
     "id": "4SERIES_4527_ACCEPTED",
     "name": "Homogeneous fuel target slot 6",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22452A": {
+    "description": "[Polling: On demand] Signed target angle in crankshaft degrees.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 3276.7,
+      "min": -3276.8,
+      "sign": true,
+      "unit": "degrees"
+    },
+    "id": "4SERIES_452A_ACCEPTED",
+    "name": "Exhaust camshaft target angle",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22452B": {
+    "description": "[Polling: On demand] Signed target angle in crankshaft degrees.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 3276.7,
+      "min": -3276.8,
+      "sign": true,
+      "unit": "degrees"
+    },
+    "id": "4SERIES_452B_ACCEPTED",
+    "name": "Intake camshaft target angle",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22452C": {
+    "description": "[Polling: On demand] Signed reported angle in crankshaft degrees.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 3276.7,
+      "min": -3276.8,
+      "sign": true,
+      "unit": "degrees"
+    },
+    "id": "4SERIES_452C_ACCEPTED",
+    "name": "Exhaust camshaft actual angle",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22452E": {
+    "description": "[Polling: On demand] Signed reported angle in crankshaft degrees.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 3276.7,
+      "min": -3276.8,
+      "sign": true,
+      "unit": "degrees"
+    },
+    "id": "4SERIES_452E_ACCEPTED",
+    "name": "Intake camshaft actual angle",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224530": {
+    "description": "[Polling: On demand] Mode code. Code meanings are unverified.",
+    "fmt": {
+      "len": 8,
+      "max": 255,
+      "nullmax": 255,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4530_ACCEPTED",
+    "name": "Cylinder 1 injection mode",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224531": {
+    "description": "[Polling: On demand] Mode code. Code meanings are unverified.",
+    "fmt": {
+      "len": 8,
+      "max": 255,
+      "nullmax": 255,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4531_ACCEPTED",
+    "name": "Cylinder 2 injection mode",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224532": {
+    "description": "[Polling: On demand] Mode code. Code meanings are unverified.",
+    "fmt": {
+      "len": 8,
+      "max": 255,
+      "nullmax": 255,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4532_ACCEPTED",
+    "name": "Cylinder 3 injection mode",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224533": {
+    "description": "[Polling: On demand] Mode code. Code meanings are unverified.",
+    "fmt": {
+      "len": 8,
+      "max": 255,
+      "nullmax": 255,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4533_ACCEPTED",
+    "name": "Cylinder 4 injection mode",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224536": {
+    "description": "[Polling: On demand] Signed pressure difference in kPa.",
+    "fmt": {
+      "div": 80,
+      "len": 16,
+      "max": 409.5875,
+      "min": -409.6,
+      "sign": true,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_4536_ACCEPTED",
+    "name": "Boost pressure control difference",
     "path": "Battery.Research"
   },
   "6F1|12|224600": {
@@ -508,6 +962,32 @@
     "name": "Filtered intake valve lift target",
     "path": "Battery.Research"
   },
+  "6F1|12|224606": {
+    "description": "[Polling: On demand] DME-reported current in A. Direction follows source convention.",
+    "fmt": {
+      "add": -200,
+      "len": 16,
+      "max": 5042.8,
+      "min": -200,
+      "mul": 0.08,
+      "unit": "amps"
+    },
+    "id": "4SERIES_4606_BATTERY_CURRENT",
+    "name": "Battery current",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22460C": {
+    "description": "[Polling: On demand] DME-reported voltage. Source scaling is retained.",
+    "fmt": {
+      "len": 16,
+      "max": 1538.827335,
+      "mul": 0.023481,
+      "unit": "volts"
+    },
+    "id": "4SERIES_460C_DME_MODULE_VOLTAGE",
+    "name": "Battery voltage (DME input)",
+    "path": "Battery.Research"
+  },
   "6F1|12|22460D": {
     "description": "[Polling: On demand] Controller-reported value. Interpretation is specific to the observed 2019 variant.",
     "fmt": {
@@ -522,6 +1002,20 @@
     "name": "Shutdown correction",
     "path": "Battery.Research"
   },
+  "6F1|12|22460E": {
+    "description": "[Polling: On demand] Reported margin. Do not interpret as state of charge.",
+    "fmt": {
+      "add": -100,
+      "len": 16,
+      "max": 162.14,
+      "min": -100,
+      "mul": 0.004,
+      "unit": "percent"
+    },
+    "id": "4SERIES_460E_STARTING_MARGIN",
+    "name": "Battery starting capability margin",
+    "path": "Battery.Research"
+  },
   "6F1|12|224612": {
     "description": "[Polling: On demand] Controller-reported value. Interpretation is specific to the observed 2019 variant.",
     "fmt": {
@@ -531,6 +1025,61 @@
     },
     "id": "4SERIES_4612_ACCEPTED",
     "name": "Fan test permission",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224617": {
+    "description": "[Polling: On demand] DME-reported signed torque in N\u00b7m.",
+    "fmt": {
+      "len": 16,
+      "max": 3276.7,
+      "min": -3276.8,
+      "mul": 0.1,
+      "sign": true,
+      "unit": "newtonMeters"
+    },
+    "id": "4SERIES_4617_GENERATOR_TORQUE",
+    "name": "Generator-related torque",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224650": {
+    "description": "[Polling: On demand] DME temperature channel. Sensor identity is unverified.",
+    "fmt": {
+      "add": -48,
+      "len": 8,
+      "max": 143.25,
+      "min": -48,
+      "mul": 0.75,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_4650_ACCEPTED",
+    "name": "Transmission-related temperature",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224653": {
+    "description": "[Polling: On demand] Reported sensor voltage. Scale is source-defined.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 79.9987792969,
+      "mul": 80,
+      "unit": "volts"
+    },
+    "id": "4SERIES_4653_ACCEPTED",
+    "name": "Wastegate position sensor voltage",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224654": {
+    "description": "[Polling: On demand] Signed sensor coordinate in mm.",
+    "fmt": {
+      "div": 1024,
+      "len": 16,
+      "max": 31.9990234375,
+      "min": -32,
+      "sign": true,
+      "unit": "millimeters"
+    },
+    "id": "4SERIES_4654_ACCEPTED",
+    "name": "Wastegate position sensor coordinate",
     "path": "Battery.Research"
   },
   "6F1|12|224700": {
@@ -623,6 +1172,20 @@
     "name": "Hood signal validity",
     "path": "Battery.Research"
   },
+  "6F1|12|224806": {
+    "description": "[Polling: On demand] The engine computer reports this temperature. Sensor location is unknown.",
+    "fmt": {
+      "add": -48,
+      "len": 8,
+      "max": 143.25,
+      "min": -48,
+      "mul": 0.75,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_4806_ACCEPTED",
+    "name": "Controller temperature (4806)",
+    "path": "Battery.Research"
+  },
   "6F1|12|224808": {
     "description": "[Polling: On demand] Controller-reported value. Interpretation is specific to the observed 2019 variant.",
     "fmt": {
@@ -672,6 +1235,20 @@
     },
     "id": "4SERIES_480B_ACCEPTED",
     "name": "Normalized pedal demand (480B)",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224811": {
+    "description": "[Polling: On demand] DME-reported signed acceleration in m/s\u00b2.",
+    "fmt": {
+      "len": 8,
+      "max": 27.559,
+      "min": -27.776,
+      "mul": 0.217,
+      "sign": true,
+      "unit": "metersPerSecondSquared"
+    },
+    "id": "4SERIES_4811_LONGITUDINAL_ACCELERATION",
+    "name": "Longitudinal acceleration",
     "path": "Battery.Research"
   },
   "6F1|12|224880": {
@@ -733,6 +1310,22 @@
     },
     "id": "4SERIES_4A01_ACCEPTED",
     "name": "Mean interval between critical flywheel disturbances",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224A21": {
+    "description": "[Polling: On demand] DME coolant sensor reading in \u00b0C. Source offset is \u2212273.14 \u00b0C.",
+    "fmt": {
+      "add": -273.14,
+      "div": 10,
+      "len": 16,
+      "max": 3003.56,
+      "min": -3549.94,
+      "nullmin": -273.14,
+      "sign": true,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_4A21_ACCEPTED",
+    "name": "Filtered coolant temperature",
     "path": "Battery.Research"
   },
   "6F1|12|224A30": {
@@ -861,6 +1454,90 @@
     "name": "Reported fuel correction slot",
     "path": "Battery.Research"
   },
+  "6F1|12|224A77": {
+    "description": "[Polling: On demand] DME-reported command in percent.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 99.9984741211,
+      "mul": 100,
+      "unit": "percent"
+    },
+    "id": "4SERIES_4A77_ACCEPTED",
+    "name": "Tank vent valve duty command",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224A94": {
+    "description": "[Polling: On demand] Crankshaft degrees.",
+    "fmt": {
+      "div": 64,
+      "len": 16,
+      "max": 511.984375,
+      "min": -512,
+      "sign": true,
+      "unit": "degrees"
+    },
+    "id": "4SERIES_4A94_ACCEPTED",
+    "name": "Saved exhaust cam target",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224A9D": {
+    "description": "[Polling: On demand] Multiplicative adaptation factor. It is not a direct fuel-trim percentage.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 1.9999694824,
+      "mul": 2,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4A9D_ACCEPTED",
+    "name": "Mixture adaptation factor",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224ACC": {
+    "description": "[Polling: On demand] Requested actuator position in raw counts.",
+    "fmt": {
+      "len": 16,
+      "max": 65535,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4ACC_ACCEPTED",
+    "name": "Air flap requested position",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224ACD": {
+    "description": "[Polling: On demand] Reported actuator position in raw counts.",
+    "fmt": {
+      "len": 16,
+      "max": 65535,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4ACD_ACCEPTED",
+    "name": "Air flap reported position",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224AD2": {
+    "description": "[Polling: On demand] Reported status code. Code meanings are unverified.",
+    "fmt": {
+      "len": 8,
+      "max": 255,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4AD2_ACCEPTED",
+    "name": "Upper air flap status",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224AD3": {
+    "description": "[Polling: On demand] Reported status code. Code meanings are unverified.",
+    "fmt": {
+      "len": 8,
+      "max": 255,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4AD3_ACCEPTED",
+    "name": "Lower air flap status",
+    "path": "Battery.Research"
+  },
   "6F1|12|224AD5": {
     "description": "[Polling: On demand] DME thermal channel. May be modeled or substituted. A separate fuel-related channel 594C often differs markedly.",
     "fmt": {
@@ -874,6 +1551,19 @@
     },
     "id": "4SERIES_4AD5_ACCEPTED",
     "name": "Reported fuel-related temperature 4AD5",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224AEC": {
+    "description": "[Polling: On demand] Reported percentage. Accumulation window and denominator are unknown.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 99.9984741211,
+      "mul": 100,
+      "unit": "percent"
+    },
+    "id": "4SERIES_4AEC_THERMAL_BAND_SHARE",
+    "name": "Engine temperature band share (98\u2013112 \u00b0C)",
     "path": "Battery.Research"
   },
   "6F1|12|224AED": {
@@ -902,6 +1592,19 @@
     "name": "Engine temperature share 121\u2013125 \u00b0C",
     "path": "Battery.Research"
   },
+  "6F1|12|224AF6": {
+    "description": "[Polling: On demand] Reported percentage. Accumulation window and denominator are unknown.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 99.9984741211,
+      "mul": 100,
+      "unit": "percent"
+    },
+    "id": "4SERIES_4AF6_THERMAL_BAND_SHARE",
+    "name": "Transmission temperature band share (80\u2013109 \u00b0C)",
+    "path": "Battery.Research"
+  },
   "6F1|12|224AF7": {
     "description": "[Polling: On demand] Reported temperature band share. The accumulation window and denominator are unknown.",
     "fmt": {
@@ -928,6 +1631,89 @@
     "name": "Gearbox temperature share 125\u2013129 \u00b0C",
     "path": "Battery.Research"
   },
+  "6F1|12|224AFB": {
+    "description": "[Polling: On demand] Reported share in percent. Accumulation window is unknown.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 99.9984741211,
+      "mul": 100,
+      "unit": "percent"
+    },
+    "id": "4SERIES_4AFB_ACCEPTED",
+    "name": "Thermal history share (4AFB)",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224AFC": {
+    "description": "[Polling: On demand] Reported share in percent. Accumulation window is unknown.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 99.9984741211,
+      "mul": 100,
+      "unit": "percent"
+    },
+    "id": "4SERIES_4AFC_ACCEPTED",
+    "name": "Thermal history share (4AFC)",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224AFD": {
+    "description": "[Polling: On demand] Reported share in percent. Accumulation window is unknown.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 99.9984741211,
+      "mul": 100,
+      "unit": "percent"
+    },
+    "id": "4SERIES_4AFD_ACCEPTED",
+    "name": "Thermal history share (4AFD)",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224B23": {
+    "description": "[Polling: On demand] DME-reported counter. Changes are not event counts per poll.",
+    "fmt": {
+      "len": 16,
+      "max": 65535,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4B23_ACCEPTED",
+    "name": "Cylinder 1 misfire detection counter",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224B24": {
+    "description": "[Polling: On demand] DME-reported counter. Changes are not event counts per poll.",
+    "fmt": {
+      "len": 16,
+      "max": 65535,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4B24_ACCEPTED",
+    "name": "Cylinder 2 misfire detection counter",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224B25": {
+    "description": "[Polling: On demand] DME-reported counter. Changes are not event counts per poll.",
+    "fmt": {
+      "len": 16,
+      "max": 65535,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4B25_ACCEPTED",
+    "name": "Cylinder 3 misfire detection counter",
+    "path": "Battery.Research"
+  },
+  "6F1|12|224B30": {
+    "description": "[Polling: On demand] DME-reported counter. Changes are not event counts per poll.",
+    "fmt": {
+      "len": 16,
+      "max": 65535,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_4B30_ACCEPTED",
+    "name": "Cylinder 4 misfire detection counter",
+    "path": "Battery.Research"
+  },
   "6F1|12|225717": {
     "description": "[Polling: On demand] Controller-reported value. Interpretation is specific to the observed 2019 variant.",
     "fmt": {
@@ -940,6 +1726,32 @@
     },
     "id": "4SERIES_5717_ACCEPTED",
     "name": "Engine torque before anti-jerk intervention",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225738": {
+    "description": "[Polling: On demand] Source supports pressure difference. Exact pressure locations are unknown.",
+    "fmt": {
+      "div": 256,
+      "len": 16,
+      "max": 255.99609375,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_5738_ACCEPTED",
+    "name": "Pressure differential",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22573A": {
+    "description": "[Polling: On demand] Signed target may be positive or negative. Not an instantaneous measured difference.",
+    "fmt": {
+      "div": 256,
+      "len": 16,
+      "max": 127.99609375,
+      "min": -128,
+      "sign": true,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_573A_ACCEPTED",
+    "name": "Manifold pressure differential target",
     "path": "Battery.Research"
   },
   "6F1|12|22573C": {
@@ -970,6 +1782,34 @@
     "name": "HV relative charge index, likely default",
     "path": "Battery.Research"
   },
+  "6F1|12|22576A": {
+    "description": "[Polling: On demand] Learned stop coordinate. Not independently measured linkage travel.",
+    "fmt": {
+      "div": 1024,
+      "len": 16,
+      "max": 31.9990234375,
+      "min": -32,
+      "sign": true,
+      "unit": "millimeters"
+    },
+    "id": "4SERIES_576A_ACCEPTED",
+    "name": "Wastegate upper stop position",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22576B": {
+    "description": "[Polling: On demand] Learned stop coordinate. Not independently measured linkage travel.",
+    "fmt": {
+      "div": 1024,
+      "len": 16,
+      "max": 31.9990234375,
+      "min": -32,
+      "sign": true,
+      "unit": "millimeters"
+    },
+    "id": "4SERIES_576B_ACCEPTED",
+    "name": "Wastegate lower stop position",
+    "path": "Battery.Research"
+  },
   "6F1|12|225773": {
     "description": "[Polling: On demand] DME filter-related factor. A zero output may indicate a default or unused slot.",
     "fmt": {
@@ -995,6 +1835,19 @@
     },
     "id": "4SERIES_5784_ACCEPTED",
     "name": "Regeneration time field (reported)",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225788": {
+    "description": "[Polling: On demand] Requested fan level, not measured fan speed.",
+    "fmt": {
+      "div": 256,
+      "len": 8,
+      "max": 99.609375,
+      "mul": 100,
+      "unit": "percent"
+    },
+    "id": "4SERIES_5788_ACCEPTED",
+    "name": "Cooling fan request, coarse",
     "path": "Battery.Research"
   },
   "6F1|12|22579B": {
@@ -1025,6 +1878,40 @@
     "name": "Misfire torque reference",
     "path": "Battery.Research"
   },
+  "6F1|12|2257A1": {
+    "description": "[Polling: On demand] Reported target, not measured air mass flow.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 6553.5,
+      "unit": "kilogramsPerHour"
+    },
+    "id": "4SERIES_57A1_ACCEPTED",
+    "name": "Target air mass flow",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2257A3": {
+    "description": "[Polling: On demand] Cumulative reported counter. Reset origin is unknown.",
+    "fmt": {
+      "len": 32,
+      "max": 4294967295,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_57A3_ACCEPTED",
+    "name": "Reflex-start counter",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2257A4": {
+    "description": "[Polling: On demand] Cumulative reported counter. Reset origin is unknown.",
+    "fmt": {
+      "len": 32,
+      "max": 4294967295,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_57A4_ACCEPTED",
+    "name": "Total-start counter",
+    "path": "Battery.Research"
+  },
   "6F1|12|2257A9": {
     "description": "[Polling: On demand] Signed raw output. The dominant negative plateaus may be substitutes. No usable physical pressure is established.",
     "fmt": {
@@ -1036,6 +1923,54 @@
     },
     "id": "4SERIES_57A9_ACCEPTED",
     "name": "Particulate filter pressure channel code",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2257AD": {
+    "description": "[Polling: On demand] Filtered sensor output. Transient timing can differ from SAE readings.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 6553.5,
+      "unit": "kilogramsPerHour"
+    },
+    "id": "4SERIES_57AD_ACCEPTED",
+    "name": "Filtered air mass flow",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2257AE": {
+    "description": "[Polling: On demand] Requested fan level, not measured fan speed.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 99.9984741211,
+      "mul": 100,
+      "unit": "percent"
+    },
+    "id": "4SERIES_57AE_ACCEPTED",
+    "name": "Cooling fan request, fine",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2257B5": {
+    "description": "[Polling: On demand] Reported generator speed. Exact shaft calibration is unknown.",
+    "fmt": {
+      "len": 16,
+      "max": 65535,
+      "unit": "rpm"
+    },
+    "id": "4SERIES_57B5_GENERATOR_SPEED",
+    "name": "Generator speed",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2257C1": {
+    "description": "[Polling: On demand] Alternate averaged boost channel. Filtering is not established.",
+    "fmt": {
+      "div": 128,
+      "len": 16,
+      "max": 511.9921875,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_57C1_ACCEPTED",
+    "name": "Pressure before throttle",
     "path": "Battery.Research"
   },
   "6F1|12|2257C3": {
@@ -1066,6 +2001,79 @@
     "name": "Filter pressure ADC voltage (reported)",
     "path": "Battery.Research"
   },
+  "6F1|12|2257CA": {
+    "description": "[Polling: On demand] Source-labeled manifold pressure. Exact sensor location follows source.",
+    "fmt": {
+      "div": 256,
+      "len": 16,
+      "max": 255.99609375,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_57CA_ACCEPTED",
+    "name": "Intake manifold pressure, alternate channel",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2257D0": {
+    "description": "[Polling: On demand] Filtered pressure difference. Asynchronous samples need not equal an instantaneous difference.",
+    "fmt": {
+      "div": 256,
+      "len": 16,
+      "max": 127.99609375,
+      "min": -128,
+      "sign": true,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_57D0_ACCEPTED",
+    "name": "Filtered ambient-to-manifold pressure difference",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2257D1": {
+    "description": "[Polling: On demand] Zero is treated as inactive/unavailable. Sensor location follows source.",
+    "fmt": {
+      "div": 256,
+      "len": 16,
+      "max": 255.99609375,
+      "nullmin": 0,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_57D1_ACCEPTED",
+    "name": "Suction jet pump pressure",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2257D2": {
+    "description": "[Polling: On demand] Reported pressure. Zero values are preserved, not treated as a proven sentinel.",
+    "fmt": {
+      "div": 256,
+      "len": 16,
+      "max": 255.99609375,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_57D2_ACCEPTED",
+    "name": "Ejector pump pressure",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2257E3": {
+    "description": "[Polling: On demand] Reported elapsed-time counter. May pause or reset and is not exact time since refueling.",
+    "fmt": {
+      "len": 16,
+      "max": 65535,
+      "unit": "minutes"
+    },
+    "id": "4SERIES_57E3_ACCEPTED",
+    "name": "Fuel-related elapsed time",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2257F0": {
+    "description": "[Polling: On demand] Numeric controller state. Meanings beyond the source label are unverified.",
+    "fmt": {
+      "len": 8,
+      "max": 255,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_57F0_ACCEPTED",
+    "name": "Wastegate operating state code",
+    "path": "Battery.Research"
+  },
   "6F1|12|225800": {
     "description": "[Polling: On demand] Post-start timer in tenths of a second. Saturates at 6553.5 seconds.",
     "fmt": {
@@ -1076,6 +2084,18 @@
     },
     "id": "4SERIES_5800_ACCEPTED",
     "name": "Post-start timer, capped",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225801": {
+    "description": "[Polling: On demand] DME-reported ambient pressure. Same-ECU agreement is not independent calibration.",
+    "fmt": {
+      "div": 256,
+      "len": 16,
+      "max": 255.99609375,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_5801_ACCEPTED",
+    "name": "Barometric pressure (5801)",
     "path": "Battery.Research"
   },
   "6F1|12|225802": {
@@ -1100,6 +2120,19 @@
     "name": "Lambda control state 2",
     "path": "Battery.Research"
   },
+  "6F1|12|225804": {
+    "description": "[Polling: On demand] Calculated load in steps of 100/256 percent.",
+    "fmt": {
+      "div": 256,
+      "len": 8,
+      "max": 99.609375,
+      "mul": 100,
+      "unit": "percent"
+    },
+    "id": "4SERIES_5804_ACCEPTED",
+    "name": "Relative air charge",
+    "path": "Battery.Research"
+  },
   "6F1|12|225806": {
     "description": "[Polling: On demand] Trim-like correction centered on 0x8000. Low-byte precision is inferred. Sampling can differ from SAE short-term trim.",
     "fmt": {
@@ -1115,6 +2148,19 @@
     "name": "Lambda control correction (reported)",
     "path": "Battery.Research"
   },
+  "6F1|12|225807": {
+    "description": "[Polling: On demand] Reported multiplicative adaptation factor. Adaptation cell and reset history are unknown.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 1.9999694824,
+      "mul": 2,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_5807_ACCEPTED",
+    "name": "Lambda adaptation factor",
+    "path": "Battery.Research"
+  },
   "6F1|12|22580A": {
     "description": "[Polling: On demand] Held or potentially inactive output. A working sensor or completed event is unconfirmed.",
     "fmt": {
@@ -1127,6 +2173,18 @@
     },
     "id": "4SERIES_580A_ACCEPTED",
     "name": "RISECU sensor temperature, likely default",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22580B": {
+    "description": "[Polling: On demand] Absolute pressure in the intake manifold.",
+    "fmt": {
+      "div": 256,
+      "len": 16,
+      "max": 255.99609375,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_580B_ACCEPTED",
+    "name": "Manifold pressure (580B)",
     "path": "Battery.Research"
   },
   "6F1|12|22580C": {
@@ -1167,6 +2225,18 @@
     "name": "Relative oil level code",
     "path": "Battery.Research"
   },
+  "6F1|12|225812": {
+    "description": "[Polling: On demand] Reported HFM flow. Transient samples can differ from SAE reference.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 6553.5,
+      "unit": "kilogramsPerHour"
+    },
+    "id": "4SERIES_5812_ACCEPTED",
+    "name": "HFM air mass flow",
+    "path": "Battery.Research"
+  },
   "6F1|12|225814": {
     "description": "[Polling: On demand] DME normalized pedal angle. Redundant with 480B on this controller.",
     "fmt": {
@@ -1195,6 +2265,34 @@
     "name": "Lambda setpoint (reported)",
     "path": "Battery.Research"
   },
+  "6F1|12|225817": {
+    "description": "[Polling: On demand] Signed temperature uses raw \u00f7 10 \u2212 273.14 \u00b0C. Sense point and filtering are uncertain.",
+    "fmt": {
+      "add": -273.14,
+      "div": 10,
+      "len": 16,
+      "max": 3003.56,
+      "min": -3549.94,
+      "nullmin": -273.14,
+      "sign": true,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_5817_ACCEPTED",
+    "name": "Ambient temperature",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225818": {
+    "description": "[Polling: On demand] Coarse reported flow. Quantization is 4 kg/h per count.",
+    "fmt": {
+      "len": 8,
+      "max": 1020,
+      "mul": 4,
+      "unit": "kilogramsPerHour"
+    },
+    "id": "4SERIES_5818_ACCEPTED",
+    "name": "Coarse air mass flow",
+    "path": "Battery.Research"
+  },
   "6F1|12|225819": {
     "description": "[Polling: On demand] Controller-reported value. Interpretation is specific to the observed 2019 variant.",
     "fmt": {
@@ -1209,6 +2307,76 @@
     "name": "Segment engine speed",
     "path": "Battery.Research"
   },
+  "6F1|12|22581A": {
+    "description": "[Polling: On demand] Crankshaft degrees relative to top dead center during valve overlap.",
+    "fmt": {
+      "div": 64,
+      "len": 16,
+      "max": 511.984375,
+      "min": -512,
+      "sign": true,
+      "unit": "degrees"
+    },
+    "id": "4SERIES_581A_ACCEPTED",
+    "name": "Intake valve opening angle",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22581B": {
+    "description": "[Polling: On demand] Crankshaft degrees.",
+    "fmt": {
+      "div": 64,
+      "len": 16,
+      "max": 511.984375,
+      "min": -512,
+      "sign": true,
+      "unit": "degrees"
+    },
+    "id": "4SERIES_581B_ACCEPTED",
+    "name": "Intake valve opening target",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22581C": {
+    "description": "[Polling: On demand] Crankshaft degrees relative to top dead center during valve overlap.",
+    "fmt": {
+      "div": 64,
+      "len": 16,
+      "max": 511.984375,
+      "min": -512,
+      "sign": true,
+      "unit": "degrees"
+    },
+    "id": "4SERIES_581C_ACCEPTED",
+    "name": "Exhaust valve closing angle",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22581D": {
+    "description": "[Polling: On demand] Crankshaft degrees.",
+    "fmt": {
+      "div": 64,
+      "len": 16,
+      "max": 511.984375,
+      "min": -512,
+      "sign": true,
+      "unit": "degrees"
+    },
+    "id": "4SERIES_581D_ACCEPTED",
+    "name": "Exhaust valve closing target",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22581E": {
+    "description": "[Polling: On demand] Air-temperature quantity. Exact sensing location is unknown.",
+    "fmt": {
+      "add": -48,
+      "len": 8,
+      "max": 143.25,
+      "min": -48,
+      "mul": 0.75,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_581E_ACCEPTED",
+    "name": "Air temperature quantity",
+    "path": "Battery.Research"
+  },
   "6F1|12|22581F": {
     "description": "[Polling: On demand] Held or potentially inactive output. A working sensor or completed event is unconfirmed.",
     "fmt": {
@@ -1219,6 +2387,20 @@
     },
     "id": "4SERIES_581F_ACCEPTED",
     "name": "Stored odometer at minimum oil event, possibly unset",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225821": {
+    "description": "[Polling: On demand] Control-unit-related temperature. Exact component is unknown.",
+    "fmt": {
+      "add": -48,
+      "len": 8,
+      "max": 143.25,
+      "min": -48,
+      "mul": 0.75,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_5821_ACCEPTED",
+    "name": "Control unit temperature",
     "path": "Battery.Research"
   },
   "6F1|12|225823": {
@@ -1255,6 +2437,31 @@
     },
     "id": "4SERIES_5826_ACCEPTED",
     "name": "Throttle position from potentiometer 1",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225827": {
+    "description": "[Polling: On demand] Heater duty command. Not measured heater current or temperature.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 199.9969482422,
+      "mul": 200,
+      "unit": "percent"
+    },
+    "id": "4SERIES_5827_ACCEPTED",
+    "name": "Lambda sensor heater duty",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225829": {
+    "description": "[Polling: On demand] Normalized heater output in controller units.",
+    "fmt": {
+      "div": 100,
+      "len": 8,
+      "max": 2.55,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_5829_ACCEPTED",
+    "name": "Rear oxygen sensor heater output",
     "path": "Battery.Research"
   },
   "6F1|12|22582B": {
@@ -1302,6 +2509,18 @@
     },
     "id": "4SERIES_5833_ACCEPTED",
     "name": "Oil measurement status",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225834": {
+    "description": "[Polling: On demand] DME-reported ambient pressure. Sensor calibration is not independent.",
+    "fmt": {
+      "div": 256,
+      "len": 16,
+      "max": 255.99609375,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_5834_ACCEPTED",
+    "name": "Ambient pressure sensor value",
     "path": "Battery.Research"
   },
   "6F1|12|225835": {
@@ -1352,6 +2571,43 @@
     },
     "id": "4SERIES_5839_ACCEPTED",
     "name": "Throttle safety fuel cut condition",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22583A": {
+    "description": "[Polling: On demand] Air-temperature quantity. Exact sensing location is unknown.",
+    "fmt": {
+      "add": -48,
+      "len": 8,
+      "max": 143.25,
+      "min": -48,
+      "mul": 0.75,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_583A_ACCEPTED",
+    "name": "Air temperature quantity",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22583B": {
+    "description": "[Polling: On demand] May read zero when the engine is off.",
+    "fmt": {
+      "len": 8,
+      "max": 255,
+      "unit": "liters"
+    },
+    "id": "4SERIES_583B_ACCEPTED",
+    "name": "Reported fuel level",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22583C": {
+    "description": "[Polling: On demand] DME ADC reading. Sense point can differ from battery voltage.",
+    "fmt": {
+      "len": 8,
+      "max": 24.021,
+      "mul": 0.0942,
+      "unit": "volts"
+    },
+    "id": "4SERIES_583C_BATTERY_ADC_VOLTAGE",
+    "name": "Battery voltage, DME ADC",
     "path": "Battery.Research"
   },
   "6F1|12|22583D": {
@@ -1407,6 +2663,20 @@
     "name": "Throttle emergency air reference",
     "path": "Battery.Research"
   },
+  "6F1|12|225841": {
+    "description": "[Polling: On demand] Signed raw \u00f7 10 temperature. Exact component and reference are unknown.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 3276.7,
+      "min": -3276.8,
+      "sign": true,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_5841_ACCEPTED",
+    "name": "Engine computer temperature",
+    "path": "Battery.Research"
+  },
   "6F1|12|225843": {
     "description": "[Polling: On demand] DME start request code. A request alone does not establish a completed start.",
     "fmt": {
@@ -1416,6 +2686,20 @@
     },
     "id": "4SERIES_5843_ACCEPTED",
     "name": "Engine start request condition",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225844": {
+    "description": "[Polling: On demand] Electronics-related temperature. Exact component is unknown.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 3276.7,
+      "min": -3276.8,
+      "sign": true,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_5844_ACCEPTED",
+    "name": "Electronics temperature",
     "path": "Battery.Research"
   },
   "6F1|12|225845": {
@@ -1474,6 +2758,30 @@
     "name": "Downstream lambda ADC voltage",
     "path": "Battery.Research"
   },
+  "6F1|12|22584A": {
+    "description": "[Polling: On demand] Numeric status word. Bit meanings are unresolved.",
+    "fmt": {
+      "len": 16,
+      "max": 65535,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_584A_ELECTRIC_MACHINE_STATUS",
+    "name": "Electrical machine status word",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22584C": {
+    "description": "[Polling: On demand] Reported potentiometer voltage. Electrical reference is not independently verified.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 79.9987792969,
+      "mul": 80,
+      "unit": "volts"
+    },
+    "id": "4SERIES_584C_ACCEPTED",
+    "name": "Throttle potentiometer 2 voltage",
+    "path": "Battery.Research"
+  },
   "6F1|12|22584D": {
     "description": "[Polling: On demand] DME-reported flow into the intake from tank ventilation. It may be modeled.",
     "fmt": {
@@ -1485,6 +2793,19 @@
     },
     "id": "4SERIES_584D_ACCEPTED",
     "name": "Tank purge mass flow (reported)",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22584E": {
+    "description": "[Polling: On demand] Reported potentiometer voltage. Electrical reference is not independently verified.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 79.9987792969,
+      "mul": 80,
+      "unit": "volts"
+    },
+    "id": "4SERIES_584E_ACCEPTED",
+    "name": "Throttle potentiometer 1 voltage",
     "path": "Battery.Research"
   },
   "6F1|12|22584F": {
@@ -1520,6 +2841,34 @@
     },
     "id": "4SERIES_5851_ACCEPTED",
     "name": "Intake temperature sensor 2 voltage",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225852": {
+    "description": "[Polling: On demand] Reported current channel. Source power label is not supported by target comparison.",
+    "fmt": {
+      "add": -200,
+      "len": 16,
+      "max": 1110.7,
+      "min": -200,
+      "mul": 0.02,
+      "unit": "amps"
+    },
+    "id": "4SERIES_5852_BATTERY_CURRENT",
+    "name": "Battery current channel (5852)",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225854": {
+    "description": "[Polling: On demand] Battery-related temperature. Exact sensing point is unknown.",
+    "fmt": {
+      "add": -48,
+      "len": 8,
+      "max": 143.25,
+      "min": -48,
+      "mul": 0.75,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_5854_ACCEPTED",
+    "name": "Battery-related temperature",
     "path": "Battery.Research"
   },
   "6F1|12|225855": {
@@ -1609,6 +2958,18 @@
     "name": "Parked current time 200\u20131000 mA",
     "path": "Battery.Research"
   },
+  "6F1|12|22586D": {
+    "description": "[Polling: On demand] Stored maximum. Time window and reset behavior are unknown.",
+    "fmt": {
+      "len": 8,
+      "max": 25.5,
+      "mul": 0.1,
+      "unit": "volts"
+    },
+    "id": "4SERIES_586D_ACCEPTED",
+    "name": "Maximum recorded supply voltage",
+    "path": "Battery.Research"
+  },
   "6F1|12|22586E": {
     "description": "[Polling: On demand] Controller-reported value. Interpretation is specific to the observed 2019 variant.",
     "fmt": {
@@ -1620,6 +2981,20 @@
     },
     "id": "4SERIES_586E_ACCEPTED",
     "name": "Parked current time over 1000 mA",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22586F": {
+    "description": "[Polling: On demand] May differ from the absolute pressure channel.",
+    "fmt": {
+      "len": 16,
+      "max": 32.767,
+      "min": -32.768,
+      "mul": 0.001,
+      "sign": true,
+      "unit": "bars"
+    },
+    "id": "4SERIES_586F_OIL_PRESSURE",
+    "name": "Engine oil pressure",
     "path": "Battery.Research"
   },
   "6F1|12|225871": {
@@ -1736,6 +3111,22 @@
     },
     "id": "4SERIES_5881_ACCEPTED",
     "name": "DME gear code",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225882": {
+    "description": "[Polling: On demand] The value can update while the engine runs.",
+    "fmt": {
+      "add": -273.14,
+      "len": 16,
+      "max": 3003.56,
+      "min": -3549.94,
+      "mul": 0.1,
+      "nullmin": -273.14,
+      "sign": true,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_5882_START_THERMAL_REFERENCE",
+    "name": "Engine start temperature",
     "path": "Battery.Research"
   },
   "6F1|12|225883": {
@@ -1906,6 +3297,18 @@
     "name": "Modeled post-catalyst temperature (5896)",
     "path": "Battery.Research"
   },
+  "6F1|12|225898": {
+    "description": "[Polling: On demand] Generator voltage target. May differ from measured terminal voltage.",
+    "fmt": {
+      "div": 1000,
+      "len": 16,
+      "max": 65.535,
+      "unit": "volts"
+    },
+    "id": "4SERIES_5898_ACCEPTED",
+    "name": "Generator target voltage",
+    "path": "Battery.Research"
+  },
   "6F1|12|22589A": {
     "description": "[Polling: On demand] Held or potentially inactive output. A working sensor or completed event is unconfirmed.",
     "fmt": {
@@ -1940,6 +3343,17 @@
     "name": "Valvetronic output stage enable condition",
     "path": "Battery.Research"
   },
+  "6F1|12|22589D": {
+    "description": "[Polling: On demand] Error counter. Event definition and reset behavior are unknown.",
+    "fmt": {
+      "len": 16,
+      "max": 65535,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_589D_ACCEPTED",
+    "name": "Valvetronic position-control error counter",
+    "path": "Battery.Research"
+  },
   "6F1|12|22589E": {
     "description": "[Polling: On demand] DME-reported target angle. Fast actuator movement can separate target and measured channels.",
     "fmt": {
@@ -1950,6 +3364,20 @@
     },
     "id": "4SERIES_589E_ACCEPTED",
     "name": "Valvetronic eccentric shaft target",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22589F": {
+    "description": "[Polling: On demand] Battery-related temperature. Exact sensing point is unknown.",
+    "fmt": {
+      "add": -48,
+      "len": 8,
+      "max": 143.25,
+      "min": -48,
+      "mul": 0.75,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_589F_ACCEPTED",
+    "name": "Battery-related temperature",
     "path": "Battery.Research"
   },
   "6F1|12|2258A0": {
@@ -1989,6 +3417,28 @@
     },
     "id": "4SERIES_58A3_ACCEPTED",
     "name": "Valvetronic upper stop reference",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2258A4": {
+    "description": "[Polling: On demand] Warning counter. Event definition and reset behavior are unknown.",
+    "fmt": {
+      "len": 16,
+      "max": 65535,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_58A4_ACCEPTED",
+    "name": "Valvetronic irreversible warning counter",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2258A5": {
+    "description": "[Polling: On demand] Warning counter. Event definition and reset behavior are unknown.",
+    "fmt": {
+      "len": 16,
+      "max": 65535,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_58A5_ACCEPTED",
+    "name": "Valvetronic reversible warning counter",
     "path": "Battery.Research"
   },
   "6F1|12|2258A6": {
@@ -2068,6 +3518,18 @@
     "name": "Throttle control sum",
     "path": "Battery.Research"
   },
+  "6F1|12|2258AC": {
+    "description": "[Polling: On demand] Generator terminal voltage. Sense point is controller-reported.",
+    "fmt": {
+      "div": 100,
+      "len": 16,
+      "max": 655.35,
+      "unit": "volts"
+    },
+    "id": "4SERIES_58AC_ACCEPTED",
+    "name": "Generator terminal voltage",
+    "path": "Battery.Research"
+  },
   "6F1|12|2258AD": {
     "description": "[Polling: On demand] Reported bank 1 capacity normalized for temperature and air mass flow. A model output in milligrams.",
     "fmt": {
@@ -2078,6 +3540,17 @@
     },
     "id": "4SERIES_58AD_ACCEPTED",
     "name": "Normalized catalyst oxygen storage capacity (mg)",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2258AF": {
+    "description": "[Polling: On demand] Requested flow in controller units.",
+    "fmt": {
+      "len": 8,
+      "max": 255,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_58AF_ACCEPTED",
+    "name": "Fuel pump request index",
     "path": "Battery.Research"
   },
   "6F1|12|2258B0": {
@@ -2359,6 +3832,22 @@
     "name": "Switch status word",
     "path": "Battery.Research"
   },
+  "6F1|12|2258D1": {
+    "description": "[Polling: On demand] The exact point when this value updates is unknown.",
+    "fmt": {
+      "add": -273.14,
+      "len": 16,
+      "max": 3003.56,
+      "min": -3549.94,
+      "mul": 0.1,
+      "nullmin": -273.14,
+      "sign": true,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_58D1_SHUTDOWN_THERMAL_REFERENCE",
+    "name": "Engine shutdown temperature",
+    "path": "Battery.Research"
+  },
   "6F1|12|2258D4": {
     "description": "[Polling: On demand] Start eligibility code. Does not directly report current clutch engagement.",
     "fmt": {
@@ -2457,6 +3946,31 @@
     "name": "Misfire interval count",
     "path": "Battery.Research"
   },
+  "6F1|12|2258DD": {
+    "description": "[Polling: On demand] Pre-throttle pressure channel. Do not equate with boost pressure after throttle.",
+    "fmt": {
+      "div": 128,
+      "len": 16,
+      "max": 511.9921875,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_58DD_ACCEPTED",
+    "name": "Boost pressure before throttle",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2258DE": {
+    "description": "[Polling: On demand] Sensor voltage channel. Sensor calibration is unknown.",
+    "fmt": {
+      "div": 1024,
+      "len": 16,
+      "max": 319.9951171875,
+      "mul": 5,
+      "unit": "volts"
+    },
+    "id": "4SERIES_58DE_ACCEPTED",
+    "name": "Pressure sensor voltage before throttle",
+    "path": "Battery.Research"
+  },
   "6F1|12|2258DF": {
     "description": "[Polling: On demand] Held or potentially inactive output. A working sensor or completed event is unconfirmed.",
     "fmt": {
@@ -2547,6 +4061,18 @@
     "name": "Modeled ambient temperature, likely default",
     "path": "Battery.Research"
   },
+  "6F1|12|2258F3": {
+    "description": "[Polling: On demand] ECU-reported pressure may be modeled or substituted, not a verified live sensor reading.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 6553.5,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_58F3_ACCEPTED",
+    "name": "Low-side fuel pressure",
+    "path": "Battery.Research"
+  },
   "6F1|12|2258F5": {
     "description": "[Polling: On demand] Controller-reported value. Interpretation is specific to the observed 2019 variant.",
     "fmt": {
@@ -2625,6 +4151,18 @@
     "name": "Lambda probe correction offset",
     "path": "Battery.Research"
   },
+  "6F1|12|225909": {
+    "description": "[Polling: On demand] Stored minimum. Time window and reset behavior are unknown.",
+    "fmt": {
+      "len": 8,
+      "max": 25.5,
+      "mul": 0.1,
+      "unit": "volts"
+    },
+    "id": "4SERIES_5909_ACCEPTED",
+    "name": "Minimum recorded supply voltage",
+    "path": "Battery.Research"
+  },
   "6F1|12|22590F": {
     "description": "[Polling: On demand] Controller-reported value. Interpretation is specific to the observed 2019 variant.",
     "fmt": {
@@ -2670,6 +4208,33 @@
     },
     "id": "4SERIES_5918_ACCEPTED",
     "name": "DC converter utilization",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225927": {
+    "description": "[Polling: On demand] Wastegate position is normalized to learned stops, not absolute travel.",
+    "fmt": {
+      "div": 256,
+      "len": 8,
+      "max": 99.609375,
+      "mul": 100,
+      "unit": "percent"
+    },
+    "id": "4SERIES_5927_ACCEPTED",
+    "name": "Wastegate position",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22592A": {
+    "description": "[Polling: On demand] High-resolution engine speed. Source scaling is retained.",
+    "fmt": {
+      "div": 2,
+      "len": 16,
+      "max": 16383.5,
+      "min": -16384,
+      "sign": true,
+      "unit": "rpm"
+    },
+    "id": "4SERIES_592A_ACCEPTED",
+    "name": "Engine speed, high resolution",
     "path": "Battery.Research"
   },
   "6F1|12|22592D": {
@@ -2747,6 +4312,28 @@
     "name": "Gear sensor Y position",
     "path": "Battery.Research"
   },
+  "6F1|12|225945": {
+    "description": "[Polling: On demand] Counter meaning follows source. Replacement association is unverified.",
+    "fmt": {
+      "len": 8,
+      "max": 255,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_5945_ACCEPTED",
+    "name": "Valvetronic emergency-run counter, replacement-related",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225946": {
+    "description": "[Polling: On demand] Emergency-run counter. Event definition and reset behavior are unknown.",
+    "fmt": {
+      "len": 8,
+      "max": 255,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_5946_ACCEPTED",
+    "name": "Valvetronic emergency-run counter",
+    "path": "Battery.Research"
+  },
   "6F1|12|225949": {
     "description": "[Polling: On demand] Qualified on the observed 2019 430i. Source labels left tank quantity. The two half-litre fields sum closely to the target total. Raw FF is out of domain and withheld. A zero quantity remains useful.",
     "fmt": {
@@ -2787,6 +4374,50 @@
     },
     "id": "4SERIES_594C_ACCEPTED",
     "name": "Fuel temperature channel",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225956": {
+    "description": "[Polling: On demand] Signed pressure difference. Zero/inactive validity is unresolved.",
+    "fmt": {
+      "div": 256,
+      "len": 16,
+      "max": 127.99609375,
+      "min": -128,
+      "sign": true,
+      "unit": "kilopascal"
+    },
+    "id": "4SERIES_5956_ACCEPTED",
+    "name": "Ejector-to-ambient pressure difference",
+    "path": "Battery.Research"
+  },
+  "6F1|12|225958": {
+    "description": "[Polling: On demand] Temperature quantity. Exact sensor location is unknown.",
+    "fmt": {
+      "add": -273.14,
+      "div": 10,
+      "len": 16,
+      "max": 3003.56,
+      "min": -3549.94,
+      "nullmin": -273.14,
+      "sign": true,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_5958_ACCEPTED",
+    "name": "Engine/head temperature",
+    "path": "Battery.Research"
+  },
+  "6F1|12|22597F": {
+    "description": "[Polling: On demand] Reported current estimate. Difference from the other DME channel is unresolved.",
+    "fmt": {
+      "add": -200,
+      "len": 16,
+      "max": 5042.8,
+      "min": -200,
+      "mul": 0.08,
+      "unit": "amps"
+    },
+    "id": "4SERIES_597F_BATTERY_CURRENT",
+    "name": "Battery current channel (597F)",
     "path": "Battery.Research"
   },
   "6F1|12|225981": {
@@ -2831,6 +4462,34 @@
     "name": "Exhaust camshaft fine adaptation",
     "path": "Battery.Research"
   },
+  "6F1|12|2259BF": {
+    "description": "[Polling: On demand] Reported reference adaptation. Sign convention follows source.",
+    "fmt": {
+      "len": 16,
+      "max": 719.97815022,
+      "min": -720.00012288,
+      "mul": 0.02197266,
+      "sign": true,
+      "unit": "degrees"
+    },
+    "id": "4SERIES_59BF_ACCEPTED",
+    "name": "Intake camshaft reference adaptation angle",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2259C0": {
+    "description": "[Polling: On demand] Reported reference adaptation. Sign convention follows source.",
+    "fmt": {
+      "len": 16,
+      "max": 719.97815022,
+      "min": -720.00012288,
+      "mul": 0.02197266,
+      "sign": true,
+      "unit": "degrees"
+    },
+    "id": "4SERIES_59C0_ACCEPTED",
+    "name": "Exhaust camshaft reference adaptation angle",
+    "path": "Battery.Research"
+  },
   "6F1|12|2259D1": {
     "description": "[Polling: On demand] Held or potentially inactive output. A working sensor or completed event is unconfirmed.",
     "fmt": {
@@ -2840,6 +4499,46 @@
     },
     "id": "4SERIES_59D1_ACCEPTED",
     "name": "Maximum clutch speed output",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2259D4": {
+    "description": "[Polling: On demand] Air-temperature quantity. Sensing point can differ from intake temperature.",
+    "fmt": {
+      "add": -273.15,
+      "len": 16,
+      "max": 1262.8265625,
+      "min": -273.15,
+      "mul": 0.0234375,
+      "nullmin": -273.15,
+      "unit": "celsius"
+    },
+    "id": "4SERIES_59D4_AIR_PRE_THROTTLE_TEMP",
+    "name": "Intake temperature before throttle",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2259E8": {
+    "description": "[Polling: On demand] Sensor voltage channel. Rail-pressure conversion is not established.",
+    "fmt": {
+      "div": 65536,
+      "len": 16,
+      "max": 19.9996948242,
+      "mul": 20,
+      "unit": "volts"
+    },
+    "id": "4SERIES_59E8_ACCEPTED",
+    "name": "Rail pressure sensor voltage",
+    "path": "Battery.Research"
+  },
+  "6F1|12|2259EB": {
+    "description": "[Polling: On demand] Reported vehicle speed. Exact source/axle is unknown.",
+    "fmt": {
+      "len": 16,
+      "max": 511.9921875,
+      "mul": 0.0078125,
+      "unit": "kilometersPerHour"
+    },
+    "id": "4SERIES_59EB_VEHICLE_SPEED",
+    "name": "Vehicle speed (DME)",
     "path": "Battery.Research"
   },
   "6F1|12|2259FD": {
@@ -3010,6 +4709,45 @@
     "name": "Pre-freeze recognition code [3]",
     "path": "Battery.Research"
   },
+  "6F1|12|22F150": {
+    "description": "[Polling: On demand] Identifies the diagnostic description used by the engine computer.",
+    "fmt": {
+      "len": 24,
+      "max": 16777215,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_F150_DIAGNOSTIC_DESCRIPTION_INDEX",
+    "name": "Engine diagnostic index",
+    "path": "Battery.Research"
+  },
+  "6F1|29|22DBE5": {
+    "description": "Reported by stability control. The sensor location is unverified.",
+    "fmt": {
+      "div": 10,
+      "len": 16,
+      "max": 3276.7,
+      "min": -3276.8,
+      "sign": true,
+      "unit": "bars"
+    },
+    "id": "4SERIES_DSC_BRAKE_PRESSURE",
+    "name": "Brake pressure",
+    "path": "Battery.Research"
+  },
+  "6F1|30|22DB99": {
+    "description": "[Polling: On demand] Reported by electric power steering. The direction convention is unverified.",
+    "fmt": {
+      "len": 16,
+      "max": 255.9921875,
+      "min": -256,
+      "mul": 0.0078125,
+      "sign": true,
+      "unit": "newtonMeters"
+    },
+    "id": "4SERIES_DB99_STEERING_TORQUE",
+    "name": "Steering torque",
+    "path": "Battery.Research"
+  },
   "6F1|40|22D130": {
     "description": "[Polling: On demand] Handbrake contact. 0 released and 1 applied. Only released observed.",
     "fmt": {
@@ -3131,5 +4869,27 @@
       "name": "Central lock status",
       "path": "Battery.Research"
     }
-  ]
+  ],
+  "6F1|5E|22F150": {
+    "description": "Identifies the selector diagnostic description.",
+    "fmt": {
+      "len": 24,
+      "max": 16777215,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_GWS_DIAGNOSTIC_DESCRIPTION_INDEX",
+    "name": "Gear selector diagnostic index",
+    "path": "Battery.Research"
+  },
+  "6F1|5E|22F18A": {
+    "description": "Code 2 corresponds to Kostal on this selector.",
+    "fmt": {
+      "len": 24,
+      "max": 16777215,
+      "unit": "scalar"
+    },
+    "id": "4SERIES_GWS_COMPONENT_SUPPLIER_CODE",
+    "name": "Gear selector supplier code",
+    "path": "Battery.Research"
+  }
 }

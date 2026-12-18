@@ -1,0 +1,5 @@
+command_id: 6F1.612.224AFC|e=12,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_4AFC_ACCEPTED: 41.88995361
+  response: 612F105624AFC6B3D

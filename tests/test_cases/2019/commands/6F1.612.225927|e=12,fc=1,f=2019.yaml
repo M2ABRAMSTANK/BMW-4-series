@@ -1,0 +1,11 @@
+command_id: 6F1.612.225927|e=12,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_5927_ACCEPTED: 10.15625
+  response: 612F1046259271A
+- expected_values:
+    4SERIES_5927_ACCEPTED: 0
+  response: 612F10462592700
+- expected_values:
+    4SERIES_5927_ACCEPTED: 99.609375
+  response: 612F104625927FF

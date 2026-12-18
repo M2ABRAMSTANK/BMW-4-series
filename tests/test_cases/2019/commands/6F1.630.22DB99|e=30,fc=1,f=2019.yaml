@@ -1,0 +1,5 @@
+command_id: 6F1.630.22DB99|e=30,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_DB99_STEERING_TORQUE: -2.734375
+  response: 630F10662DB99FEA200

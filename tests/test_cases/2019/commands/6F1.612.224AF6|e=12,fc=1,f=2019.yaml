@@ -1,0 +1,5 @@
+command_id: 6F1.612.224AF6|e=12,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_4AF6_THERMAL_BAND_SHARE: 41.4352417
+  response: 612F105624AF66A13

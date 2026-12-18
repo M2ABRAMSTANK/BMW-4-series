@@ -1,0 +1,5 @@
+command_id: 6F1.612.22584A|e=12,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_584A_ELECTRIC_MACHINE_STATUS: 4100
+  response: 612F10562584A1004

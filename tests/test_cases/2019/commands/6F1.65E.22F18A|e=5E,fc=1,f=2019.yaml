@@ -1,0 +1,5 @@
+command_id: 6F1.65E.22F18A|e=5E,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_GWS_COMPONENT_SUPPLIER_CODE: 2
+  response: 65EF10662F18A000002

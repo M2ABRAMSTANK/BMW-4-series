@@ -1,0 +1,5 @@
+command_id: 6F1.612.2259D4|e=12,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_59D4_AIR_PRE_THROTTLE_TEMP: 65.75625
+  response: 612F1056259D4387C

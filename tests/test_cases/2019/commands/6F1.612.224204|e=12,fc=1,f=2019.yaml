@@ -5,3 +5,15 @@ test_cases:
   expected_values:
     4SERIES_RESEARCH_12_4204_BYTE1: 11
     4SERIES_RESEARCH_12_4204_BYTE2: 155
+- expected_values:
+    4SERIES_4204_ACCEPTED: 23.95
+  response: 612F1056242040B9B
+- expected_values:
+    4SERIES_4204_ACCEPTED: 14.95
+  response: 612F1056242040B41
+- expected_values:
+    4SERIES_4204_ACCEPTED: 6.95
+  response: 612F1056242040AF1
+- expected_values:
+    4SERIES_4204_ACCEPTED: 32.95
+  response: 612F1056242040BF5

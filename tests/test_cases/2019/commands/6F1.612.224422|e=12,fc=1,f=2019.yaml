@@ -5,3 +5,15 @@ test_cases:
   expected_values:
     4SERIES_RESEARCH_12_4422_BYTE1: 251
     4SERIES_RESEARCH_12_4422_BYTE2: 20
+- expected_values:
+    4SERIES_4422_ACCEPTED: -0.03845215
+  response: 612F105624422FB14
+- expected_values:
+    4SERIES_4422_ACCEPTED: -0.09741211
+  response: 612F105624422F388
+- expected_values:
+    4SERIES_4422_ACCEPTED: -0.33880615
+  response: 612F105624422D4A2
+- expected_values:
+    4SERIES_4422_ACCEPTED: 0.70001221
+  response: 612F105624422599A

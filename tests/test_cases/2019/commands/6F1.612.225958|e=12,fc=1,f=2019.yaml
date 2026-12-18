@@ -1,0 +1,5 @@
+command_id: 6F1.612.225958|e=12,fc=1,f=2019
+test_cases:
+- expected_values:
+    4SERIES_5958_ACCEPTED: 93.66
+  response: 612F1056259580E54
